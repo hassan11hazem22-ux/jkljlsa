@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="ELVOX - متجر ستريتوير مصري فاخر. تشكيلة الثنائيات الـ DUOS.">
+  <title>ELVOX | Streetwear & Duos</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@500;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+/* ============================================================
+   DESIGN SYSTEM & CSS VARIABLES (ELVOX Luxury Dark Theme)
+   ============================================================ */
+:root {
+  --bg-primary: #070709;
+  --bg-secondary: #101014;
+  --bg-tertiary: #18181f;
+  --bg-glass: rgba(16, 16, 20, 0.85);
+  
+  --text-primary: #f5f5f7;
+  --text-secondary: #9e9ea7;
+  --text-muted: #5d5d68;
+  
+  --accent-neon: #ffffff;
+  --accent-gold: #e2b714;
+  --accent-crimson: #ff3b30;
+  --accent-duo: #a855f7;
+  
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-neon: rgba(255, 255, 255, 0.35);
+  --border-duo: rgba(168, 85, 247, 0.4);
+  
+  --font-ar: 'Cairo', -apple-system, sans-serif;
+  --font-title: 'Syne', 'Cairo', sans-serif;
+  --font-body: 'Space Grotesk', 'Cairo', sans-serif;
+  
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  
+  --header-height: 64px;
+  --max-width: 1320px;
+  
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 25px rgba(255,255,255,0.08);
+  --shadow-duo: 0 0 30px rgba(168,85,247,0.18);
+  
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+body[data-theme="light"] {
+  --bg-primary: #f8f8fb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #edeef2;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --text-primary: #0a0a0d;
+  --text-secondary: #555562;
+  --text-muted: #9494a0;
+  --accent-neon: #0a0a0d;
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-neon: rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* Base Resets */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-tap-highlight-color: transparent; }
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-ar), var(--font-body), sans-serif;
+  line-height: 1.5;
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 70px;
+  position: relative;
+}
+body[dir="ltr"] { direction: ltr; text-align: left; }
+@media (min-width: 992px) { body { padding-bottom: 0; } }
+
+/* ============================================================
+   TWINKLING STARS BACKGROUND EFFECT
+   ============================================================ */
+#stars-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: starTwinkle var(--dur, 3.5s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.05; transform: scale(0.6); }
+  50% { opacity: 0.9; transform: scale(1.25); box-shadow: 0 0 8px rgba(255,255,255,0.9); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title), var(--font-ar), sans-serif;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+p { color: var(--text-secondary); font-weight: 400; font-size: 0.95rem; }
+a { color: inherit; text-decoration: none; transition: var(--transition-fast); }
+img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; border: none; background: none; outline: none; color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 18px;
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 768px) { .container { padding: 0 32px; } }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; font-family: var(--font-body);
+}
+.badge-duo {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  color: #fff; box-shadow: 0 2px 10px rgba(168,85,247,0.3);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px; border-radius: var(--radius-pill);
+  font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  text-transform: uppercase; letter-spacing: 1px;
+  transition: var(--transition); user-select: none;
+  touch-action: manipulation; min-height: 46px;
+}
+.btn-primary {
+  background: var(--text-primary); color: var(--bg-primary);
+  box-shadow: 0 4px 16px rgba(255,255,255,0.12);
+}
+.btn-primary:active, .btn-primary:hover {
+  transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,255,255,0.2);
+}
+.btn-duo {
+  background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+  color: #ffffff; box-shadow: var(--shadow-duo);
+}
+.btn-duo:active, .btn-duo:hover {
+  transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,85,247,0.35);
+}
+.btn-outline {
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+.btn-outline:active, .btn-outline:hover {
+  border-color: var(--text-primary); background: rgba(255,255,255,0.05);
+}
+
+/* ============================================================
+   HEADER & MOBILE NAVIGATION BAR
+   ============================================================ */
+.header {
+  position: fixed; top: 0; left: 0; width: 100%;
+  height: var(--header-height);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 1000; transition: var(--transition);
+}
+.header .container {
+  display: flex; justify-content: space-between; align-items: center; height: 100%;
+}
+.elvox-logo {
+  font-family: var(--font-title); font-size: 1.5rem; font-weight: 900;
+  letter-spacing: 4px; color: var(--text-primary); cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.nav-links { display: none; align-items: center; gap: 28px; }
+@media (min-width: 992px) { .nav-links { display: flex; } }
+
+.nav-link {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  color: var(--text-secondary); letter-spacing: 1px; padding: 6px 0;
+  position: relative; transition: var(--transition-fast);
+}
+.nav-link.active, .nav-link:hover { color: var(--text-primary); }
+.nav-link.active::after {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 100%;
+  height: 2px; background: var(--text-primary); border-radius: 2px;
+}
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.action-btn {
+  height: 38px; padding: 0 14px; border-radius: var(--radius-pill);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+  color: var(--text-primary); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  position: relative; transition: var(--transition-fast);
+}
+.action-btn:hover { background: var(--bg-tertiary); border-color: var(--border-neon); }
+.cart-badge {
+  margin-right: 6px;
+  background: #a855f7; color: #fff;
+  font-size: 0.65rem; font-weight: 900;
+  padding: 1px 6px; border-radius: 10px;
+  font-family: var(--font-body);
+}
+
+/* Mobile Bottom Navigation Bar */
+.mobile-bottom-nav {
+  position: fixed; bottom: 0; left: 0; width: 100%; height: 60px;
+  background: var(--bg-glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-around; align-items: center;
+  z-index: 999;
+}
+@media (min-width: 992px) { .mobile-bottom-nav { display: none; } }
+.mobile-nav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700;
+  width: 50%; height: 100%; transition: var(--transition-fast);
+}
+.mobile-nav-item.active { color: var(--text-primary); }
+
+/* ============================================================
+   HERO BANNER
+   ============================================================ */
+.hero-banner {
+  min-height: calc(82vh - var(--header-height));
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; position: relative; padding: 90px 0 50px;
+  overflow: hidden; border-bottom: 1px solid var(--border-subtle);
+}
+.hero-bg-glow {
+  position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%);
+  width: 350px; height: 350px; background: radial-gradient(circle, rgba(168,85,247,0.18) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none; border-radius: 50%; filter: blur(40px);
+}
+
+.hero-logo-wrapper {
+  perspective: 1000px; margin-bottom: 20px; width: 100%; max-width: 650px;
+}
+.hero-logo-svg {
+  width: 100%; height: auto;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+  animation: logoFloat 6s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%, 100% { transform: rotateY(-6deg) rotateX(4deg) translateY(0); }
+  50% { transform: rotateY(6deg) rotateX(-4deg) translateY(-12px); }
+}
+
+.hero-subtitle {
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 3px;
+  color: var(--text-secondary); text-transform: uppercase; margin-bottom: 24px;
+}
+
+/* ============================================================
+   SECTIONS & COLLECTION GRID
+   ============================================================ */
+.section { padding: 60px 0; border-bottom: 1px solid var(--border-subtle); position: relative; z-index: 1; }
+.section-header {
+  text-align: center; max-width: 600px; margin: 0 auto 36px;
+}
+.section-tagline {
+  font-size: 0.75rem; font-weight: 800; letter-spacing: 3px;
+  color: #c084fc; text-transform: uppercase; margin-bottom: 8px; display: block;
+}
+.section-title { font-size: 2.2rem; line-height: 1.1; margin-bottom: 12px; }
+@media (max-width: 768px) { .section-title { font-size: 1.7rem; } }
+
+/* COLLECTION GRID (DUOS) */
+.duos-grid {
+  display: grid; grid-template-columns: 1fr; gap: 24px;
+}
+@media (min-width: 768px) { .duos-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .duos-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.duo-card {
+  background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); overflow: hidden; position: relative;
+  transition: var(--transition); display: flex; flex-direction: column; cursor: pointer;
+}
+.duo-card:hover {
+  border-color: var(--border-duo); box-shadow: var(--shadow-duo);
+  transform: translateY(-4px);
+}
+.duo-card-badge {
+  position: absolute; top: 14px; right: 14px; z-index: 5;
+}
+body[dir="ltr"] .duo-card-badge { right: auto; left: 14px; }
+
+.duo-dual-preview {
+  display: grid; grid-template-columns: 1fr 1fr; height: 280px;
+  position: relative; background: var(--bg-tertiary); overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.duo-shirt-half {
+  height: 100%; position: relative; overflow: hidden;
+}
+.duo-shirt-half img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.duo-card:hover .duo-shirt-half img { transform: scale(1.06); }
+.duo-vs-divider {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg-primary); border: 1px solid var(--border-duo);
+  color: #c084fc; font-weight: 900; font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center; z-index: 4;
+  box-shadow: 0 0 12px rgba(0,0,0,0.6);
+}
+
+.duo-card-info {
+  padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1;
+}
+.duo-category {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+  color: var(--text-muted); text-transform: uppercase;
+}
+.duo-title { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); }
+.duo-tagline { font-size: 0.85rem; color: var(--text-secondary); }
+.duo-price-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border-subtle);
+}
+.duo-price-val { font-size: 1.25rem; font-weight: 800; color: #c084fc; font-family: var(--font-body); }
+
+/* ============================================================
+   DUO DEDICATED DETAIL VIEW
+   ============================================================ */
+.duo-detail-container { padding-top: 90px; }
+.duo-detail-hero {
+  display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px;
+}
+@media (min-width: 992px) { .duo-detail-hero { grid-template-columns: 1.2fr 0.8fr; gap: 48px; } }
+
+.duo-dual-gallery {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  background: var(--bg-secondary); padding: 14px;
+  border-radius: var(--radius-lg); border: 1px solid var(--border-duo);
+}
+.gallery-half-card {
+  position: relative; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 3/4;
+}
+.gallery-half-card img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-shirt-tag {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  color: #fff; padding: 4px 12px; border-radius: var(--radius-pill);
+  font-size: 0.75rem; font-weight: 800; white-space: nowrap;
+}
+
+.duo-detail-panel { display: flex; flex-direction: column; gap: 20px; }
+
+/* Option Mode Selector (Both vs Single) */
+.option-selector-group {
+  display: flex; flex-direction: column; gap: 10px; background: var(--bg-secondary);
+  padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+}
+.option-card-radio {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px; border-radius: var(--radius-sm); background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle); cursor: pointer; transition: var(--transition-fast);
+}
+.option-card-radio.active {
+  border-color: #c084fc; background: rgba(168,85,247,0.1);
+}
+.option-radio-circle {
+  width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+}
+.option-card-radio.active .option-radio-circle {
+  border-color: #c084fc; background: #c084fc;
+}
+.option-radio-circle::after {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; display: none;
+}
+.option-card-radio.active .option-radio-circle::after { display: block; }
+
+.size-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.chip-btn {
+  padding: 8px 16px; border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle); background: var(--bg-tertiary);
+  font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: var(--font-body);
+}
+.chip-btn.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+
+/* ============================================================
+   CART DRAWER & CHECKOUT
+   ============================================================ */
+.drawer-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+  z-index: 1001; opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.drawer-overlay.active { opacity: 1; pointer-events: auto; }
+.cart-drawer {
+  position: fixed; top: 0; right: -480px; width: 100%; max-width: 440px; height: 100%;
+  background: var(--bg-secondary); border-left: 1px solid var(--border-subtle);
+  z-index: 1002; display: flex; flex-direction: column; transition: var(--transition);
+}
+body[dir="ltr"] .cart-drawer { right: auto; left: -480px; }
+.cart-drawer.active { right: 0; }
+body[dir="ltr"] .cart-drawer.active { left: 0; }
+
+.drawer-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+.drawer-footer { padding: 20px 24px; border-top: 1px solid var(--border-subtle); background: var(--bg-primary); }
+
+.cart-item-card {
+  display: flex; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+}
+.cart-item-img { width: 70px; height: 88px; border-radius: var(--radius-xs); object-fit: cover; background: var(--bg-tertiary); }
+.cart-item-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.cart-item-title { font-size: 0.9rem; font-weight: 700; }
+.cart-item-meta { font-size: 0.75rem; color: var(--text-muted); }
+.cart-item-qty-row { display: flex; justify-content: space-between; align-items: center; }
+.qty-stepper { display: flex; align-items: center; border: 1px solid var(--border-subtle); border-radius: 4px; }
+.qty-stepper button { width: 26px; height: 26px; font-weight: 800; cursor: pointer; }
+
+/* Footer */
+.footer { background: var(--bg-secondary); padding: 60px 0 30px; border-top: 1px solid var(--border-subtle); position: relative; z-index: 1; }
+.footer-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 30px; margin-bottom: 40px; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body id="app-body">
+
+  <!-- Twinkling Stars Background Effect -->
+  <div id="stars-bg"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="container">
+      <div class="elvox-logo" onclick="window.navigateTo('home')">
+        ELVOX
+      </div>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" id="nav-home" onclick="window.navigateTo('home');return false;" data-ar="الهوم" data-en="Home">الهوم</a>
+        <a href="#" class="nav-link" id="nav-collection" onclick="window.navigateTo('collection');return false;" data-ar="الكوليكشن" data-en="Collection">الكوليكشن</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="action-btn" onclick="toggleLang()" title="Language Switch" id="lang-btn">EN</button>
+        <button class="action-btn" onclick="toggleCartDrawer()" title="السلة">
+          <span data-ar="السلة" data-en="Cart">السلة</span> <span class="cart-badge" id="header-cart-count" style="display:none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MOBILE BOTTOM NAV BAR ========== -->
+  <div class="mobile-bottom-nav">
+    <a href="#" class="mobile-nav-item active" id="mnav-home" onclick="window.navigateTo('home');return false;">
+      <span data-ar="الهوم" data-en="Home">الهوم</span>
+    </a>
+    <a href="#" class="mobile-nav-item" id="mnav-collection" onclick="window.navigateTo('collection');return false;">
+      <span data-ar="الكوليكشن" data-en="Collection">الكوليكشن</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="toggleCartDrawer();return false;">
+      <span data-ar="السلة" data-en="Cart">السلة</span>
+    </a>
+  </div>
+
+
+  <!-- ========== HOME VIEW ========== -->
+  <main id="view-home" class="spa-page">
+    
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-bg-glow"></div>
+      <div class="container">
+        
+        <div class="hero-logo-wrapper">
+          <svg class="hero-logo-svg" viewBox="0 0 800 220" fill="none">
+            <defs>
+              <linearGradient id="elvoxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#elvoxGrad)">
+              <path d="M 60 40 H 140 V 60 H 88 V 105 H 135 V 125 H 88 V 180 H 140 V 200 H 60 Z"/>
+              <path d="M 180 40 H 208 V 180 H 265 V 200 H 180 Z"/>
+              <path d="M 290 40 H 320 L 362 170 L 404 40 H 434 L 377 200 H 347 Z"/>
+              <path d="M 515 40 C 465 40 440 75 440 120 C 440 165 465 200 515 200 C 565 200 590 165 590 120 C 590 75 565 40 515 40 Z M 515 60 C 542 60 560 86 560 120 C 560 154 542 180 515 180 C 488 180 470 154 470 120 C 470 86 488 60 515 60 Z"/>
+              <path d="M 610 40 H 642 L 687 110 L 732 40 H 764 L 707 120 L 764 200 H 732 L 687 130 L 642 200 H 610 L 667 120 Z"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="hero-subtitle" data-ar="ستريتوير فاخر | دروبس الثنائيات الـ DUOS" data-en="LUXURY STREETWEAR | DUOS COLLECTION">ستريتوير فاخر | دروبس الثنائيات الـ DUOS</p>
+
+        <button class="btn btn-duo" onclick="window.navigateTo('collection')">
+          <span data-ar="شوف الكوليكشن دلوقتي" data-en="Explore Collection Now">شوف الكوليكشن دلوقتي</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- FEATURED COLLECTION SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tagline">COMPLETE THE PAIR</span>
+          <h2 class="section-title" data-ar="كوليكشن الثنائيات" data-en="Featured Collection">كوليكشن الثنائيات</h2>
+          <p data-ar="دروبس الثنائيات الروعة. تقدر تشتري الطقم كامل أو تختار قطعة واحدة بس على مزاجك." data-en="Iconic matching sets. Buy the full pair or a single piece easily.">دروبس الثنائيات الروعة. تقدر تشتري الطقم كامل أو تختار قطعة واحدة بس على مزاجك.</p>
+        </div>
+
+        <div class="duos-grid" id="home-duos-grid">
+          <!-- Dynamically Injected -->
+        </div>
+
+        <div style="text-align:center; margin-top:36px;">
+          <button class="btn btn-duo" onclick="window.navigateTo('collection')" data-ar="شوف كل الثنائيات" data-en="View All Pieces">شوف كل الثنائيات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY ELVOX -->
+    <section class="section" style="background:var(--bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-ar="ليه تختار ELVOX؟" data-en="Why ELVOX?">ليه تختار ELVOX؟</h2>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px;">
+          <div style="background:var(--bg-tertiary); padding:24px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+            <h3 style="font-size:1.1rem; margin-bottom:8px;" data-ar="خامة تقيلة 400 GSM" data-en="400 GSM Heavy Cotton">خامة تقيلة 400 GSM</h3>
+            <p data-ar="قطن مصري عالي الجودة معالج ضد الانكماش عشان يعيش معاك ومينزلش مع الغسيل." data-en="Pre-shrunk Egyptian cotton built to last.">قطن مصري عالي الجودة معالج ضد الانكماش عشان يعيش معاك ومينزلش مع الغسيل.</p>
+          </div>
+          <div style="background:var(--bg-tertiary); padding:24px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+            <h3 style="font-size:1.1rem; margin-bottom:8px;" data-ar="طلب سريع على الواتساب" data-en="Instant WhatsApp Ordering">طلب سريع على الواتساب</h3>
+            <p data-ar="تأكيد أوردرك في ثواني ومفيش وجع دماغ ولا تسجيل حسابات." data-en="Instant order confirmation without tedious signups.">تأكيد أوردرك في ثواني ومفيش وجع دماغ ولا تسجيل حسابات.</p>
+          </div>
+          <div style="background:var(--bg-tertiary); padding:24px; border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
+            <h3 style="font-size:1.1rem; margin-bottom:8px;" data-ar="شحن سريع في مصر" data-en="Fast Nationwide Delivery">شحن سريع في مصر</h3>
+            <p data-ar="التوصيل خلال يومين لـ 4 أيام ومعاك معاينة قبل ما تدفع أي جنيه." data-en="Delivery in 2-4 business days with inspection option.">التوصيل خلال يومين لـ 4 أيام ومعاك معاينة قبل ما تدفع أي جنيه.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========== MAIN COLLECTION VIEW ========== -->
+  <main id="view-collection" class="spa-page" style="display:none; padding-top:90px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tagline">EXCLUSIVE DROPS</span>
+        <h1 class="section-title" data-ar="الكوليكشن كامل" data-en="Full Collection">الكوليكشن كامل</h1>
+        <p data-ar="اختار الثنائي اللي عاجبك. دوس على الكارت عشان تشوف التفاصيل أو تشتري قطعة واحدة." data-en="Browse iconic pairs. Click to view duo details or select a single shirt easily.">اختار الثنائي اللي عاجبك. دوس على الكارت عشان تشوف التفاصيل أو تشتري قطعة واحدة.</p>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div style="max-width:480px; margin:0 auto 36px; background:var(--bg-secondary); padding:10px 18px; border-radius:var(--radius-pill); border:1px solid var(--border-subtle); display:flex; align-items:center; gap:10px;">
+        <input type="text" id="collection-search-input" placeholder="دور باسم الثنائي أو الأنمي..." style="width:100%;">
+      </div>
+
+      <div class="duos-grid" id="main-duos-grid">
+        <!-- Dynamically Injected -->
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ========== DUO DEDICATED DETAIL VIEW ========== -->
+  <main id="view-duo-detail" class="spa-page" style="display:none;">
+    <div class="container duo-detail-container">
+      
+      <div class="duo-detail-hero">
+        
+        <!-- Dual Image Presentation -->
+        <div>
+          <div class="duo-dual-gallery">
+            <div class="gallery-half-card">
+              <img id="duo-img-a" src="" alt="">
+              <span class="gallery-shirt-tag" id="duo-tag-a">Shirt A</span>
+            </div>
+            <div class="gallery-half-card">
+              <img id="duo-img-b" src="" alt="">
+              <span class="gallery-shirt-tag" id="duo-tag-b">Shirt B</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Purchase Panel -->
+        <div class="duo-detail-panel">
+          <div>
+            <span class="badge badge-duo">PAIR READY</span>
+            <h1 style="font-size:2.2rem; margin-top:8px;" id="duo-title-heading">Duo Title</h1>
+            <p id="duo-desc-text" style="margin-top:8px;">Description</p>
+          </div>
+
+          <!-- Purchase Option Group (Both vs Single) -->
+          <div class="option-selector-group">
+            <span style="font-weight:800; font-size:0.85rem;" data-ar="عاوز تشتري إيه؟" data-en="Select Option:">عاوز تشتري إيه؟</span>
+            
+            <!-- Option 1: Both Shirts (Pair) -->
+            <div class="option-card-radio active" id="opt-both-pair" onclick="selectBuyOption('BOTH')">
+              <div>
+                <div style="font-weight:800; font-size:0.9rem;" data-ar="اشتري الطقم كامل (التيشرتين)" data-en="Buy The Pair (Both Shirts)">اشتري الطقم كامل (التيشرتين)</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);" data-ar="وفر في سعر الدوو المميز" data-en="Get the discounted duo price">وفر في سعر الدوو المميز</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:900; color:#c084fc; font-family:var(--font-body);" id="opt-both-price">0 EGP</span>
+                <div class="option-radio-circle"></div>
+              </div>
+            </div>
+
+            <!-- Option 2: Single Shirt -->
+            <div class="option-card-radio" id="opt-single-piece" onclick="selectBuyOption('SINGLE')">
+              <div>
+                <div style="font-weight:800; font-size:0.9rem;" data-ar="اشتري قطعة واحدة بس" data-en="Buy 1 Shirt Only">اشتري قطعة واحدة بس</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);" data-ar="اختار تيشرت واحد من الدوو" data-en="Choose 1 shirt from the pair">اختار تيشرت واحد من الدوو</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:900; font-family:var(--font-body);" id="opt-single-price">0 EGP</span>
+                <div class="option-radio-circle"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Shirt Chooser (Appears if Option 2 selected) -->
+          <div id="single-shirt-chooser" style="display:none; flex-direction:column; gap:8px;">
+            <span style="font-weight:700; font-size:0.85rem;" data-ar="اختار التيشرت اللي عاجبك:" data-en="Choose Shirt:">اختار التيشرت اللي عاجبك:</span>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-outline" style="flex:1;" id="btn-choice-a" onclick="setSingleShirtChoice('A')">Shirt A</button>
+              <button class="btn btn-outline" style="flex:1;" id="btn-choice-b" onclick="setSingleShirtChoice('B')">Shirt B</button>
+            </div>
+          </div>
+
+          <!-- Size Pickers -->
+          <div style="background:var(--bg-secondary); padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:12px;">
+            <div id="size-box-a">
+              <span style="font-weight:700; font-size:0.85rem;" id="label-size-a">مقاس التيشرت الأول:</span>
+              <div class="size-chips" id="chips-size-a"></div>
+            </div>
+            <div id="size-box-b">
+              <span style="font-weight:700; font-size:0.85rem;" id="label-size-b">مقاس التيشرت التاني:</span>
+              <div class="size-chips" id="chips-size-b"></div>
+            </div>
+          </div>
+
+          <!-- Action Add to Cart -->
+          <button class="btn btn-duo" id="btn-final-add-cart" style="width:100%; padding:14px;">
+            <span data-ar="ضف للسلة دلوقتي" data-en="Add to Cart Now">ضف للسلة دلوقتي</span>
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="drawer-overlay" id="cart-overlay" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cart-drawer-el">
+    <div class="drawer-header">
+      <h3 style="font-size:1.2rem;" data-ar="السلة" data-en="Shopping Cart">السلة</h3>
+      <button onclick="toggleCartDrawer()" style="font-size:1.2rem; cursor:pointer; font-weight:700;">x</button>
+    </div>
+    
+    <div class="drawer-body" id="cart-drawer-items">
+      <!-- Items Injected -->
+    </div>
+
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+        <span data-ar="المجموع المفروض:" data-en="Subtotal:">المجموع المفروض:</span>
+        <span style="font-weight:900; font-size:1.3rem; font-family:var(--font-body);" id="cart-subtotal-val">0 EGP</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="window.navigateTo('checkout')" data-ar="اتمم الطلب" data-en="Proceed to Checkout">اتمم الطلب</button>
+    </div>
+  </aside>
+
+
+  <!-- ========== CHECKOUT VIEW ========== -->
+  <main id="view-checkout" class="spa-page" style="display:none; padding-top:90px;">
+    <div class="container" style="max-width:800px;">
+      <h1 class="section-title" style="margin-bottom:24px;" data-ar="تأكيد الطلب على الواتساب" data-en="Checkout via WhatsApp">تأكيد الطلب على الواتساب</h1>
+
+      <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" style="background:var(--bg-secondary); padding:28px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:6px;" data-ar="الاسم بالكامل *" data-en="Full Name *">الاسم بالكامل *</label>
+          <input type="text" id="cust-name" required placeholder="اكتب اسمك الثلاثي" style="width:100%; padding:12px; border-radius:var(--radius-xs); background:var(--bg-tertiary); border:1px solid var(--border-subtle);">
+        </div>
+
+        <div>
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:6px;" data-ar="رقم الواتساب *" data-en="WhatsApp Phone *">رقم الواتساب *</label>
+          <input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx" pattern="^01[0-2,5]{1}[0-9]{8}$" style="width:100%; padding:12px; border-radius:var(--radius-xs); background:var(--bg-tertiary); border:1px solid var(--border-subtle);">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:6px;" data-ar="المحافظة *" data-en="Governorate *">المحافظة *</label>
+            <select id="cust-gov" onchange="updateCheckoutMath()" style="width:100%; padding:12px; border-radius:var(--radius-xs); background:var(--bg-tertiary); border:1px solid var(--border-subtle);">
+              <option value="cairo">القاهرة والجيزة (50 EGP)</option>
+              <option value="alex">الإسكندرية (60 EGP)</option>
+              <option value="delta">الدلتا (70 EGP)</option>
+              <option value="canal">القناة والبحر الأحمر (85 EGP)</option>
+              <option value="upper">الصعيد (90 EGP)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:6px;" data-ar="العنوان بالتفصيل *" data-en="Detailed Address *">العنوان بالتفصيل *</label>
+            <input type="text" id="cust-address" required placeholder="الشارع والعمارة وشقة كام..." style="width:100%; padding:12px; border-radius:var(--radius-xs); background:var(--bg-tertiary); border:1px solid var(--border-subtle);">
+          </div>
+        </div>
+
+        <!-- Order Summary Breakdown -->
+        <div style="background:var(--bg-tertiary); padding:16px; border-radius:var(--radius-sm); margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:6px;">
+            <span data-ar="حق المنتجات:" data-en="Subtotal:">حق المنتجات:</span>
+            <span id="chk-subtotal">0 EGP</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:6px;">
+            <span data-ar="مصاريف الشحن:" data-en="Shipping:">مصاريف الشحن:</span>
+            <span id="chk-shipping">50 EGP</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:900; border-top:1px solid var(--border-subtle); padding-top:8px; margin-top:8px;">
+            <span data-ar="الإجمالي النهائي:" data-en="Total:">الإجمالي النهائي:</span>
+            <span id="chk-total" style="color:#c084fc;">0 EGP</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-duo" style="width:100%; margin-top:10px;">
+          <span data-ar="اطلب على الواتساب دلوقتي" data-en="Send Order via WhatsApp Now">اطلب على الواتساب دلوقتي</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="elvox-logo" style="margin-bottom:12px;">ELVOX</div>
+          <p data-ar="براند ستريتوير مصري مستقل متخصص في دروبس الثنائيات الفاخرة." data-en="Independent streetwear brand specialized in luxury pair collections.">براند ستريتوير مصري مستقل متخصص في دروبس الثنائيات الفاخرة.</p>
+        </div>
+        <div>
+          <h4 style="font-size:0.9rem; margin-bottom:14px;" data-ar="التنقل" data-en="Navigation">التنقل</h4>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; font-size:0.85rem;">
+            <li><a href="#" onclick="window.navigateTo('home');return false;">الهوم</a></li>
+            <li><a href="#" onclick="window.navigateTo('collection');return false;" style="color:#c084fc;">الكوليكشن</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:0.9rem; margin-bottom:14px;" data-ar="تواصل معانا" data-en="Contact">تواصل معانا</h4>
+          <p style="font-size:0.85rem;">WhatsApp: +20 122 929 2151</p>
+          <p style="font-size:0.85rem; margin-top:4px;">القاهرة، مصر</p>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border-subtle); padding-top:20px; text-align:center; font-size:0.8rem; color:var(--text-muted);">
+        © 2026 ELVOX. All Rights Reserved. Made by Hassan Gabr.
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+     JAVASCRIPT LOGIC & STATE ENGINE
+     ============================================================ -->
+  <script>
+  /* Global State */
+  let currentLang = localStorage.getItem('elvox_lang') || 'ar';
+  let cart = JSON.parse(localStorage.getItem('elvox_cart')) || [];
+  const WHATSAPP_NUM = '201229292151';
+
+  /* TWINKLING STARS EFFECT GENERATOR */
+  function createStars() {
+    const bg = document.getElementById('stars-bg');
+    if (!bg) return;
+    bg.innerHTML = '';
+    const count = 180;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.2 + 0.6;
+      s.style.cssText = `
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        width: ${size}px; height: ${size}px;
+        --dur: ${(Math.random() * 3.5 + 2).toFixed(1)}s;
+        --delay: -${(Math.random() * 5).toFixed(1)}s;
+      `;
+      bg.appendChild(s);
+    }
+  }
+
+  /* DUOS DATA CATALOG */
+  const duosData = [
+    {
+      id: "duo-denji-reze",
+      titleAr: "Denji × Reze",
+      titleEn: "Denji × Reze",
+      taglineAr: "ثنائي بومب تشينسو مان",
+      taglineEn: "Chainsaw Man Explosive Pair",
+      categoryAr: "أنمي / Chainsaw Man",
+      categoryEn: "Anime / Chainsaw Man",
+      bundlePrice: 1750,
+      descAr: "طقم كوليكشن الثنائي المميز المستوحى من دينجي وريزي. قطن 100% ثقيل بقصة أوفرسايز ورسمة جرافيك عالية الدقة.",
+      descEn: "Signature pair streetwear collection inspired by Denji & Reze. 100% 380 GSM cotton oversized tees with high-density graphic print.",
+      shirtA: {
+        id: "denji-tee",
+        nameAr: "تيشرت دينجي - Chainsaw",
+        nameEn: "Denji Chainsaw Tee",
+        price: 950,
+        image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      shirtB: {
+        id: "reze-tee",
+        nameAr: "تيشرت ريزي - Bomb Girl",
+        nameEn: "Reze Bomb Girl Tee",
+        price: 950,
+        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      }
+    },
+    {
+      id: "duo-gojo-geto",
+      titleAr: "Gojo × Geto",
+      titleEn: "Gojo × Geto",
+      taglineAr: "الأقوى - Jujutsu Kaisen",
+      taglineEn: "The Strongest Duo - Jujutsu Kaisen",
+      categoryAr: "أنمي / Jujutsu Kaisen",
+      categoryEn: "Anime / Jujutsu Kaisen",
+      bundlePrice: 1850,
+      descAr: "كوليكشن الرفقاء والأقوى في عالم جوجوتسو كايسن. تصميم مينيمال فاخر بخامات قطن مصري فاخرة.",
+      descEn: "The Strongest duo collection from Jujutsu Kaisen. Minimal luxury branding with heavy oversized silhouettes.",
+      shirtA: {
+        id: "gojo-tee",
+        nameAr: "تيشرت غوجو - Limitless",
+        nameEn: "Gojo Limitless Tee",
+        price: 990,
+        image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      shirtB: {
+        id: "geto-tee",
+        nameAr: "تيشرت غيتو - Curse Master",
+        nameEn: "Geto Curse Master Tee",
+        price: 990,
+        image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      }
+    },
+    {
+      id: "duo-naruto-hinata",
+      titleAr: "Naruto × Hinata",
+      titleEn: "Naruto × Hinata",
+      taglineAr: "ثنائي قرية الكونوها الأسطوري",
+      taglineEn: "The Legendary Konoha Couple",
+      categoryAr: "أنمي / Naruto",
+      categoryEn: "Anime / Naruto",
+      bundlePrice: 1700,
+      descAr: "كوليكشن ناروتو وهيناتا الأيقوني، مطبوع بتقنية الشاشة الفاخرة على خامات قطنية مريحة ودافئة.",
+      descEn: "Iconic Naruto & Hinata couple streetwear set. Premium screen print on heavy cotton.",
+      shirtA: {
+        id: "naruto-tee",
+        nameAr: "تيشرت ناروتو - Nine Tails",
+        nameEn: "Naruto Nine-Tails Tee",
+        price: 920,
+        image: "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      shirtB: {
+        id: "hinata-tee",
+        nameAr: "تيشرت هيناتا - Byakugan",
+        nameEn: "Hinata Byakugan Tee",
+        price: 920,
+        image: "https://images.unsplash.com/photo-1554412933-514a83d2f3c8?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      }
+    },
+    {
+      id: "duo-joker-harley",
+      titleAr: "Joker × Harley",
+      titleEn: "Joker × Harley",
+      taglineAr: "ملوك الفوضى - Gotham",
+      taglineEn: "Kings of Chaos - Gotham",
+      categoryAr: "أفلام / DC Universe",
+      categoryEn: "Movies / DC Universe",
+      bundlePrice: 1790,
+      descAr: "كوليكشن الجوكر وهارلي كوين للستريت وير المعاصر. جرافيك جريء ومثير مع قصات واسعة مريحة.",
+      descEn: "Gotham's iconic power duo streetwear collection. Bold graphic artwork with relaxed boxy fit.",
+      shirtA: {
+        id: "joker-tee",
+        nameAr: "تيشرت جوكر - Chaos Prince",
+        nameEn: "Joker Chaos Prince Tee",
+        price: 960,
+        image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      shirtB: {
+        id: "harley-tee",
+        nameAr: "تيشرت هارلي - Mad Love",
+        nameEn: "Harley Mad Love Tee",
+        price: 960,
+        image: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      }
+    },
+    {
+      id: "duo-leon-ada",
+      titleAr: "Leon × Ada",
+      titleEn: "Leon × Ada",
+      taglineAr: "ثنائي ريزدنت إيفل الأسطوري",
+      taglineEn: "Resident Evil Tactical Pair",
+      categoryAr: "ألعاب / Resident Evil",
+      categoryEn: "Games / Resident Evil",
+      bundlePrice: 1890,
+      descAr: "كوليكشن ليون كينيدي وآدا وونغ بتفاصيل تكتيكية ومظهر نوار شيك يناسب الإطلالات اليومية.",
+      descEn: "Tactical noir aesthetics inspired by Leon S. Kennedy & Ada Wong.",
+      shirtA: {
+        id: "leon-tee",
+        nameAr: "تيشرت ليون - RE4 Agent",
+        nameEn: "Leon RE4 Agent Tee",
+        price: 980,
+        image: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      shirtB: {
+        id: "ada-tee",
+        nameAr: "تيشرت آدا - Red Operative",
+        nameEn: "Ada Red Operative Tee",
+        price: 980,
+        image: "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      }
+    },
+    {
+      id: "duo-spiderman-mj",
+      titleAr: "Spider-Man × MJ",
+      titleEn: "Spider-Man × MJ",
+      taglineAr: "ثنائي نيويورك الأيقوني",
+      taglineEn: "NYC's Most Iconic Pair",
+      categoryAr: "أفلام / Marvel",
+      categoryEn: "Movies / Marvel",
+      bundlePrice: 1750,
+      descAr: "كوليكشن سبايدرمان و إم جي للشارع النيويوركي. خامات ممتازة وستايل أوفرسايز العصري.",
+      descEn: "NYC street culture meets Marvel's favorite duo.",
+      shirtA: {
+        id: "spiderman-tee",
+        nameAr: "تيشرت سبايدرمان - Web Slinger",
+        nameEn: "Spider-Man Web Slinger Tee",
+        price: 940,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      },
+      shirtB: {
+        id: "mj-tee",
+        nameAr: "تيشرت MJ - Tiger Vintage",
+        nameEn: "MJ Tiger Vintage Tee",
+        price: 940,
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&auto=format&fit=crop&q=80",
+        sizes: ["S", "M", "L", "XL", "XXL"]
+      }
+    }
+  ];
+
+  /* DOM Initialization */
+  document.addEventListener('DOMContentLoaded', () => {
+    createStars();
+    applyLang();
+    renderDuosGrid('home-duos-grid', 3);
+    renderDuosGrid('main-duos-grid', duosData.length);
+    updateCartUI();
+
+    // Check URL route
+    const params = new URLSearchParams(window.location.search);
+    const page = params.get('page') || 'home';
+    const id = params.get('id');
+    window.navigateTo(page, id);
+
+    // Search filter setup
+    const sInput = document.getElementById('collection-search-input');
+    if(sInput) {
+      sInput.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        const filtered = duosData.filter(x => 
+          x.titleAr.toLowerCase().includes(q) || 
+          x.titleEn.toLowerCase().includes(q) ||
+          x.taglineAr.toLowerCase().includes(q) ||
+          x.categoryAr.toLowerCase().includes(q)
+        );
+        renderFilteredDuos(filtered);
+      });
+    }
+  });
+
+  /* Navigation Router */
+  window.navigateTo = function(page, id) {
+    document.querySelectorAll('.spa-page').forEach(p => p.style.display = 'none');
+    
+    document.querySelectorAll('.nav-link, .mobile-nav-item').forEach(l => l.classList.remove('active'));
+    
+    const target = document.getElementById('view-' + page);
+    if(target) target.style.display = 'block';
+
+    const nEl = document.getElementById('nav-' + page);
+    if(nEl) nEl.classList.add('active');
+    const mnEl = document.getElementById('mnav-' + page);
+    if(mnEl) mnEl.classList.add('active');
+
+    if(page === 'duo-detail' && id) {
+      loadDuoDetail(id);
+    }
+
+    const params = new URLSearchParams();
+    params.set('page', page);
+    if(id) params.set('id', id);
+    history.replaceState({}, '', '?' + params.toString());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* Render Functions */
+  function renderDuosGrid(containerId, limit = 6) {
+    const el = document.getElementById(containerId);
+    if(!el) return;
+    const isAr = currentLang === 'ar';
+    const currency = 'EGP';
+
+    const items = duosData.slice(0, limit);
+    el.innerHTML = items.map(d => `
+      <div class="duo-card" onclick="window.navigateTo('duo-detail', '${d.id}')">
+        <span class="badge badge-duo duo-card-badge">PAIR READY</span>
+        <div class="duo-dual-preview">
+          <div class="duo-shirt-half"><img src="${d.shirtA.image}" alt="${d.shirtA.nameAr}"></div>
+          <div class="duo-vs-divider">x</div>
+          <div class="duo-shirt-half"><img src="${d.shirtB.image}" alt="${d.shirtB.nameAr}"></div>
+        </div>
+        <div class="duo-card-info">
+          <span class="duo-category">${isAr ? d.categoryAr : d.categoryEn}</span>
+          <h3 class="duo-title">${isAr ? d.titleAr : d.titleEn}</h3>
+          <p class="duo-tagline">${isAr ? d.taglineAr : d.taglineEn}</p>
+          <div class="duo-price-row">
+            <div>
+              <div class="duo-price-val">${d.bundlePrice.toLocaleString()} ${currency}</div>
+            </div>
+            <button class="btn btn-duo" style="padding:8px 18px; font-size:0.75rem;">
+              ${isAr ? 'اختار القطع' : 'Select Pieces'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderFilteredDuos(list) {
+    const el = document.getElementById('main-duos-grid');
+    if(!el) return;
+    const isAr = currentLang === 'ar';
+    const currency = 'EGP';
+
+    if(list.length === 0) {
+      el.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px 0; color:var(--text-muted);">${isAr ? 'مفيش نتائج' : 'No results found'}</p>`;
+      return;
+    }
+
+    el.innerHTML = list.map(d => `
+      <div class="duo-card" onclick="window.navigateTo('duo-detail', '${d.id}')">
+        <span class="badge badge-duo duo-card-badge">PAIR READY</span>
+        <div class="duo-dual-preview">
+          <div class="duo-shirt-half"><img src="${d.shirtA.image}" alt="${d.shirtA.nameAr}"></div>
+          <div class="duo-vs-divider">x</div>
+          <div class="duo-shirt-half"><img src="${d.shirtB.image}" alt="${d.shirtB.nameAr}"></div>
+        </div>
+        <div class="duo-card-info">
+          <span class="duo-category">${isAr ? d.categoryAr : d.categoryEn}</span>
+          <h3 class="duo-title">${isAr ? d.titleAr : d.titleEn}</h3>
+          <p class="duo-tagline">${isAr ? d.taglineAr : d.taglineEn}</p>
+          <div class="duo-price-row">
+            <div>
+              <div class="duo-price-val">${d.bundlePrice.toLocaleString()} ${currency}</div>
+            </div>
+            <button class="btn btn-duo" style="padding:8px 18px; font-size:0.75rem;">
+              ${isAr ? 'اختار القطع' : 'Select Pieces'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* DUO DETAIL ENGINE */
+  let activeDuo = null;
+  let buyOption = 'BOTH'; // 'BOTH' or 'SINGLE'
+  let singleChoice = 'A'; // 'A' or 'B'
+  let duoSizeA = 'M';
+  let duoSizeB = 'M';
+
+  function loadDuoDetail(duoId) {
+    activeDuo = duosData.find(x => x.id === duoId);
+    if(!activeDuo) { window.navigateTo('collection'); return; }
+
+    const isAr = currentLang === 'ar';
+    document.getElementById('duo-img-a').src = activeDuo.shirtA.image;
+    document.getElementById('duo-img-b').src = activeDuo.shirtB.image;
+    document.getElementById('duo-tag-a').textContent = isAr ? activeDuo.shirtA.nameAr : activeDuo.shirtA.nameEn;
+    document.getElementById('duo-tag-b').textContent = isAr ? activeDuo.shirtB.nameAr : activeDuo.shirtB.nameEn;
+
+    document.getElementById('duo-title-heading').textContent = isAr ? activeDuo.titleAr : activeDuo.titleEn;
+    document.getElementById('duo-desc-text').textContent = isAr ? activeDuo.descAr : activeDuo.descEn;
+
+    document.getElementById('opt-both-price').textContent = `${activeDuo.bundlePrice.toLocaleString()} EGP`;
+    document.getElementById('opt-single-price').textContent = `${activeDuo.shirtA.price.toLocaleString()} EGP`;
+
+    document.getElementById('btn-choice-a').textContent = isAr ? activeDuo.shirtA.nameAr : activeDuo.shirtA.nameEn;
+    document.getElementById('btn-choice-b').textContent = isAr ? activeDuo.shirtB.nameAr : activeDuo.shirtB.nameEn;
+
+    // Reset default buy option to BOTH
+    selectBuyOption('BOTH');
+
+    // Final Add to Cart
+    const btnFinal = document.getElementById('btn-final-add-cart');
+    btnFinal.onclick = () => {
+      if(buyOption === 'BOTH') {
+        cart.push({
+          type: 'duo-pair',
+          duoId: activeDuo.id,
+          title: isAr ? activeDuo.titleAr : activeDuo.titleEn,
+          sizeA: duoSizeA,
+          sizeB: duoSizeB,
+          shirtAName: isAr ? activeDuo.shirtA.nameAr : activeDuo.shirtA.nameEn,
+          shirtBName: isAr ? activeDuo.shirtB.nameAr : activeDuo.shirtB.nameEn,
+          price: activeDuo.bundlePrice,
+          image: activeDuo.shirtA.image,
+          qty: 1
+        });
+      } else {
+        const shirtObj = singleChoice === 'A' ? activeDuo.shirtA : activeDuo.shirtB;
+        const selectedSize = singleChoice === 'A' ? duoSizeA : duoSizeB;
+        cart.push({
+          type: 'single',
+          id: shirtObj.id,
+          title: isAr ? shirtObj.nameAr : shirtObj.nameEn,
+          size: selectedSize,
+          price: shirtObj.price,
+          image: shirtObj.image,
+          qty: 1
+        });
+      }
+      saveCart();
+      toggleCartDrawer(true);
+    };
+  }
+
+  window.selectBuyOption = function(opt) {
+    buyOption = opt;
+    const isAr = currentLang === 'ar';
+    const cardBoth = document.getElementById('opt-both-pair');
+    const cardSingle = document.getElementById('opt-single-piece');
+    const singleChooser = document.getElementById('single-shirt-chooser');
+    const sizeBoxA = document.getElementById('size-box-a');
+    const sizeBoxB = document.getElementById('size-box-b');
+
+    if(opt === 'BOTH') {
+      cardBoth.classList.add('active');
+      cardSingle.classList.remove('active');
+      singleChooser.style.display = 'none';
+
+      sizeBoxA.style.display = 'block';
+      sizeBoxB.style.display = 'block';
+
+      document.getElementById('label-size-a').textContent = `${isAr ? 'مقاس التيشرت الأول' : 'Size'}:`;
+      document.getElementById('label-size-b').textContent = `${isAr ? 'مقاس التيشرت التاني' : 'Size'}:`;
+
+      renderSizeChips('chips-size-a', activeDuo.shirtA.sizes, 'A');
+      renderSizeChips('chips-size-b', activeDuo.shirtB.sizes, 'B');
+    } else {
+      cardSingle.classList.add('active');
+      cardBoth.classList.remove('active');
+      singleChooser.style.display = 'flex';
+
+      setSingleShirtChoice('A');
+    }
+  };
+
+  window.setSingleShirtChoice = function(choice) {
+    singleChoice = choice;
+    const isAr = currentLang === 'ar';
+    const btnA = document.getElementById('btn-choice-a');
+    const btnB = document.getElementById('btn-choice-b');
+    const sizeBoxA = document.getElementById('size-box-a');
+    const sizeBoxB = document.getElementById('size-box-b');
+
+    if(choice === 'A') {
+      btnA.classList.add('btn-primary'); btnA.classList.remove('btn-outline');
+      btnB.classList.add('btn-outline'); btnB.classList.remove('btn-primary');
+      
+      sizeBoxA.style.display = 'block';
+      sizeBoxB.style.display = 'none';
+
+      document.getElementById('label-size-a').textContent = `${isAr ? 'المقاس:' : 'Select Size:'}`;
+      renderSizeChips('chips-size-a', activeDuo.shirtA.sizes, 'A');
+    } else {
+      btnB.classList.add('btn-primary'); btnB.classList.remove('btn-outline');
+      btnA.classList.add('btn-outline'); btnA.classList.remove('btn-primary');
+      
+      sizeBoxA.style.display = 'none';
+      sizeBoxB.style.display = 'block';
+
+      document.getElementById('label-size-b').textContent = `${isAr ? 'المقاس:' : 'Select Size:'}`;
+      renderSizeChips('chips-size-b', activeDuo.shirtB.sizes, 'B');
+    }
+  };
+
+  function renderSizeChips(targetId, sizes, targetType) {
+    const el = document.getElementById(targetId);
+    if(!el) return;
+    el.innerHTML = sizes.map(s => `
+      <button class="chip-btn ${s==='M'?'active':''}" onclick="selectChipSize('${s}', '${targetType}', this)">${s}</button>
+    `).join('');
+  }
+
+  function selectChipSize(sz, type, btnEl) {
+    btnEl.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    if(type === 'A') duoSizeA = sz;
+    if(type === 'B') duoSizeB = sz;
+  }
+
+  /* CART ENGINE */
+  function saveCart() {
+    localStorage.setItem('elvox_cart', JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function updateCartUI() {
+    const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+    const badges = document.querySelectorAll('#header-cart-count');
+    badges.forEach(b => {
+      b.textContent = totalCount;
+      b.style.display = totalCount > 0 ? 'inline-block' : 'none';
+    });
+
+    const drawerList = document.getElementById('cart-drawer-items');
+    if(!drawerList) return;
+    const isAr = currentLang === 'ar';
+
+    if(cart.length === 0) {
+      drawerList.innerHTML = `<p style="text-align:center; padding:40px 0; color:var(--text-muted);">${isAr ? 'السلة فاضية' : 'Cart is empty'}</p>`;
+      document.getElementById('cart-subtotal-val').textContent = '0 EGP';
+      return;
+    }
+
+    let subtotal = 0;
+    drawerList.innerHTML = cart.map((item, idx) => {
+      const itemPrice = item.price * item.qty;
+      subtotal += itemPrice;
+      const metaText = item.type === 'duo-pair' 
+        ? `${item.shirtAName} (${item.sizeA}) + ${item.shirtBName} (${item.sizeB})`
+        : `المقاس: ${item.size}`;
+
+      return `
+        <div class="cart-item-card">
+          <img src="${item.image}" class="cart-item-img" alt="">
+          <div class="cart-item-info">
+            <div>
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-meta">${metaText}</div>
+            </div>
+            <div class="cart-item-qty-row">
+              <div class="qty-stepper">
+                <button onclick="changeCartQty(${idx}, -1)">-</button>
+                <span style="padding:0 8px; font-size:0.8rem; font-weight:800;">${item.qty}</span>
+                <button onclick="changeCartQty(${idx}, 1)">+</button>
+              </div>
+              <span style="font-weight:800; font-size:0.9rem; font-family:var(--font-body);">${itemPrice.toLocaleString()} EGP</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('cart-subtotal-val').textContent = `${subtotal.toLocaleString()} EGP`;
+    updateCheckoutMath();
+  }
+
+  window.changeCartQty = function(idx, ch) {
+    if(cart[idx]) {
+      cart[idx].qty += ch;
+      if(cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+  };
+
+  window.toggleCartDrawer = function(forceOpen) {
+    const overlay = document.getElementById('cart-overlay');
+    const drawer = document.getElementById('cart-drawer-el');
+    if(forceOpen || !drawer.classList.contains('active')) {
+      overlay.classList.add('active'); drawer.classList.add('active');
+    } else {
+      overlay.classList.remove('active'); drawer.classList.remove('active');
+    }
+  };
+
+  /* CHECKOUT MATH & WHATSAPP */
+  function updateCheckoutMath() {
+    const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    const govEl = document.getElementById('cust-gov');
+    const govRates = { cairo: 50, alex: 60, delta: 70, canal: 85, upper: 90 };
+    const shipping = govRates[govEl ? govEl.value : 'cairo'] || 50;
+
+    const subEl = document.getElementById('chk-subtotal');
+    const shipEl = document.getElementById('chk-shipping');
+    const totEl = document.getElementById('chk-total');
+
+    if(subEl) subEl.textContent = `${subtotal.toLocaleString()} EGP`;
+    if(shipEl) shipEl.textContent = `${shipping.toLocaleString()} EGP`;
+    if(totEl) totEl.textContent = `${(subtotal + shipping).toLocaleString()} EGP`;
+  }
+
+  window.handleCheckoutSubmit = function(e) {
+    e.preventDefault();
+    if(cart.length === 0) { alert('السلة فاضية!'); return; }
+
+    const name = document.getElementById('cust-name').value;
+    const phone = document.getElementById('cust-phone').value;
+    const govSel = document.getElementById('cust-gov');
+    const govName = govSel.options[govSel.selectedIndex].text;
+    const address = document.getElementById('cust-address').value;
+
+    const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    const govRates = { cairo: 50, alex: 60, delta: 70, canal: 85, upper: 90 };
+    const shipping = govRates[govSel.value] || 50;
+    const total = subtotal + shipping;
+
+    let msg = `*أوردر جديد من ELVOX*\n`;
+    msg += `-------------------\n\n`;
+    msg += `*بيانات العميل:*\n`;
+    msg += `- الاسم: ${name}\n`;
+    msg += `- الرقم: ${phone}\n`;
+    msg += `- العنوان: ${address} (${govName})\n\n`;
+    msg += `*تفاصيل الأوردر:*\n`;
+
+    cart.forEach((item, i) => {
+      if(item.type === 'duo-pair') {
+        msg += `${i+1}. *طقم ثنائي: ${item.title}*\n   - ${item.shirtAName} (${item.sizeA})\n   - ${item.shirtBName} (${item.sizeB})\n   - العدد: ${item.qty} (${item.price * item.qty} EGP)\n`;
+      } else {
+        msg += `${i+1}. *${item.title}* | مقاس: ${item.size} | عدد: ${item.qty} (${item.price * item.qty} EGP)\n`;
+      }
+    });
+
+    msg += `\n*الحساب الكلي:*\n`;
+    msg += `- المنتجات: ${subtotal} EGP\n`;
+    msg += `- الشحن: ${shipping} EGP\n`;
+    msg += `- *الإجمالي: ${total} EGP*\n`;
+
+    window.open(`https://api.whatsapp.com/send?phone=${WHATSAPP_NUM}&text=${encodeURIComponent(msg)}`, '_blank');
+
+    cart = []; saveCart();
+    window.navigateTo('home');
+  };
+
+  /* LANGUAGE TOGGLE */
+  function applyLang() {
+    document.documentElement.lang = currentLang;
+    document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('lang-btn').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+    document.querySelectorAll('[data-ar]').forEach(el => {
+      el.textContent = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+    });
+  }
+  function toggleLang() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('elvox_lang', currentLang);
+    applyLang();
+    renderDuosGrid('home-duos-grid', 3);
+    renderDuosGrid('main-duos-grid', duosData.length);
+    updateCartUI();
+  }
+  </script>
+</body>
+</html>
